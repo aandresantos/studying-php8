@@ -1,0 +1,14 @@
+{
+    "name": "vendor/studying-php8",
+    "autoload": {
+        "psr-4": {
+            "Vendor\\StudyingPhp8\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "Andre Santos"
+        }
+    ],
+    "require": {}
+}

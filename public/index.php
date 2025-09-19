@@ -1,4 +1,7 @@
 <?php
+require __DIR__ . '/../vendor/autoload.php';
+
+use App\FuelType;
 
 enum EColors: string {
     case RED = 'red';
@@ -10,10 +13,11 @@ interface ICarInfos {
     public function getColor(): EColors;
     public function getModel(): string;
     public function getYear(): int;
+    public function getFuel(): string;
 } 
 
 class CarInfos implements ICarInfos {
-    public function __construct(private EColors $color, private string $model, private int $year) {}
+    public function __construct(private EColors $color, private string $model, private int $year, private string $fuel) {}
 
 
     public function getColor(): EColors {
@@ -26,6 +30,11 @@ class CarInfos implements ICarInfos {
 
     public function getYear(): int {
         return $this->year;
+    }
+
+    public function getFuel(): string
+    {
+        return $this->fuel;
     }
 }
 
@@ -41,7 +50,7 @@ class Car {
     }
 }
 
-$infos = new CarInfos(EColors::GREEN, 'BMW', 2024);
+$infos = new CarInfos(EColors::GREEN, 'BMW', 2024, FuelType::ELECTRIC);
 $car = new Car($infos);
 
-var_dump($car->getCarColor());
+echo $car->getCarColor();

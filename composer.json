@@ -10,5 +10,7 @@
             "name": "Andre Santos"
         }
     ],
-    "require": {}
+    "require": {
+        "ramsey/uuid": "^4.9"
+    }
 }
